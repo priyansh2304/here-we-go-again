@@ -1,0 +1,280 @@
+/* frame3.css - Complete optimized file */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: radial-gradient(circle at center, #090914 0%, #010103 100%);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.space-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 1. Background Breathing Stars */
+.bg-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffffff, 0 0 18px #ffffff;
+    animation: slowTwinkle 4s infinite ease-in-out;
+}
+
+.bg-star:nth-child(2n) { animation-delay: 1s; width: 2px; height: 2px; }
+.bg-star:nth-child(3n) { animation-delay: 2s; width: 4px; height: 4px; }
+.bg-star:nth-child(4n) { animation-delay: 3s; }
+
+@keyframes slowTwinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.85; transform: scale(1.2); }
+}
+
+/* ==========================================================================
+   2. PARTY POPPERS ENGINE: Dynamic Confetti & Particles
+   ========================================================================== */
+#confetti-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; /* Text and Chits remain interactive */
+    overflow: hidden;
+    z-index: 4; /* Layered exactly BEHIND the central text */
+}
+
+/* Individual Confetti Particle BASE STYLING */
+.confetti {
+    position: absolute;
+    width: 12px; height: 12px;
+    border-radius: 3px; /* Square/Round blend */
+    opacity: 0; /* Hidden until triggered */
+    box-shadow: 0 0 10px rgba(176, 133, 255, 0.2);
+    /* Handled by JS for dynamic initial positioning/angle */
+}
+
+/* Specific Sh shimmering Star Confetti Shape */
+.confetti.shimmer-star {
+    width: 15px; height: 15px;
+    background: none !important;
+    border: none;
+}
+.confetti.shimmer-star::after {
+    content: "★";
+    position: absolute;
+    font-size: 15px;
+    top: -5px; left: 0;
+}
+
+/* THE CONFETTI EXPLOSION TRIGGER (triggered by JS) */
+.confetti-active {
+    animation: particleExplosion 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes particleExplosion {
+    0% {
+        opacity: 0.8;
+        transform: translate3d(0, 0, 0) scale(0.1) rotateX(0deg) rotateY(0deg);
+    }
+    10% {
+        /* Peak explosion burst speed */
+        opacity: 1;
+        transform: translate3d(var(--x), var(--y), 10px) scale(1) rotateX(var(--rx)) rotateY(var(--ry));
+    }
+    100% {
+        /* Final rest position - floats out and subtly down */
+        opacity: 0.2; /* Subtly shimmering until it settles */
+        transform: translate3d(var(--x-end), calc(var(--y-end) + 150px), 0) scale(0.8) rotateX(calc(var(--rx) * 2)) rotateY(calc(var(--ry) * 2));
+    }
+}
+
+/* The confettis that will "remain till the end" - slow, continuous downward shimmer */
+.confetti-active.confetti-float {
+    animation: particleExplosion 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards,
+               particleShimmerFall 20s infinite ease-out 1.8s; /* Start after explosion */
+}
+
+@keyframes particleShimmerFall {
+    0% {
+        opacity: 0.15;
+        transform: translate3d(var(--x-end), calc(var(--y-end) + 150px), 0) rotateX(calc(var(--rx) * 2));
+    }
+    50% {
+        opacity: 0.6;
+        transform: translate3d(calc(var(--x-end) + (var(--x-sway) * 50px)), calc(var(--y-end) + 600px), 15px) rotateX(calc(var(--rx) * 3));
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--x-end) - (var(--x-sway) * 80px)), calc(var(--y-end) + 1000px), -10px) rotateX(calc(var(--rx) * 4));
+    }
+}
+
+/* 3. Upgraded Big Central Wish (NEON VIOLET & ELECTRIC CYAN) */
+.center-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 5; /* In front of confetti */
+    width: 90%;
+    max-width: 600px;
+}
+
+#main-wish {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    perspective: 1000px; /* Gives the bounce depth */
+}
+
+.wish-line {
+    font-family: 'Cinzel', serif;
+    font-size: 3.8rem;
+    font-weight: 900;
+    letter-spacing: 12px;
+    line-height: 1.1;
+    color: #b085ff;
+    text-shadow: 0 0 15px rgba(176, 133, 255, 0.6), 0 0 30px rgba(176, 133, 255, 0.3);
+}
+
+.name-highlight {
+    color: #00f0ff;
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.8), 0 0 40px rgba(0, 240, 255, 0.4);
+    letter-spacing: 14px;
+    margin-top: 10px;
+}
+
+/* TRIGGERED BOUNCE ANIMATION */
+.visible-element {
+    pointer-events: all;
+    animation: elasticPop 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes elasticPop {
+    0% { opacity: 0; transform: scale3d(0.3, 0.3, 0.3) rotateX(-25deg); }
+    50% { opacity: 0.8; transform: scale3d(1.05, 1.05, 1.05) rotateX(10deg); }
+    70% { transform: scale3d(0.9, 0.9, 0.9) rotateX(-5deg); }
+    100% { opacity: 1; transform: scale3d(1, 1, 1) rotateX(0deg); }
+}
+
+/* Hidden Baseline */
+.hidden-element {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale3d(0.3, 0.3, 0.3);
+}
+
+/* 4. Interactive Chits/Boxes */
+.chit {
+    position: absolute;
+    width: 230px; height: 150px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(176, 133, 255, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    z-index: 10; /* In front of everything interactive */
+    opacity: 0;
+    display: flex; justify-content: center; align-items: center; text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    transition: background 0.6s ease, border-color 0.6s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.5s ease, box-shadow 0.5s ease ;
+}
+
+/* Boundary Positioning */
+.chit-top-left { top: 15%; left: 12%; transform: rotate(-4deg); animation: floatingDriftOne 6s ease-in-out infinite; }
+.chit-top-right { top: 18%; right: 14%; transform: rotate(3deg); animation: floatingDriftTwo 7s ease-in-out infinite; }
+.chit-bottom-left { bottom: 16%; left: 15%; transform: rotate(2.5deg); animation: floatingDriftThree 8s ease-in-out infinite; }
+.chit-bottom-right { bottom: 13%; right: 11%; transform: rotate(-3.5deg); animation: floatingDriftFour 6.5s ease-in-out infinite; }
+
+.chit-text {
+    font-size: 0.88rem; line-height: 1.6; color: #f1f5f9; font-weight: 500;
+    opacity: 0; transform: scale(0.92);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Interactive States */
+.chit:hover { transform: translateY(-8px) scale(1.04) rotate(0deg) !important;
+                border-color: rgba(0, 240, 255, 0.5);
+                box-shadow: 0 15px 35px rgba(0, 240, 255, 0.15);
+            
+}
+
+.chit.current-active {
+    background: rgba(176, 133, 255, 0.08) !important;
+    border-color: #00f0ff !important;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+    transform: scale(1.06) rotate(0deg) !important;
+}
+.chit.current-active .chit-text { opacity: 1; transform: scale(1); }
+.chit.has-been-opened {
+    background: rgba(160, 100, 30, 0.12); /* Warm Brown Tint */
+    border-color: rgba(241, 210, 169, 0.25);
+    box-shadow: 0 4px 20px rgba(160, 100, 30, 0.1);
+}
+
+@keyframes floatingDriftOne {
+    0%, 100% { transform: rotate(-4deg) translateY(0); }
+    50% { transform: rotate(-2deg) translateY(-10px); }
+}
+@keyframes floatingDriftTwo {
+    0%, 100% { transform: rotate(3deg) translateY(0); }
+    50% { transform: rotate(5deg) translateY(-12px); }
+}
+@keyframes floatingDriftThree {
+    0%, 100% { transform: rotate(2.5deg) translateY(0); }
+    50% { transform: rotate(0.5deg) translateY(-8px); }
+}
+@keyframes floatingDriftFour {
+    0%, 100% { transform: rotate(-3.5deg) translateY(0); }
+    50% { transform: rotate(-5deg) translateY(-14px); }
+}
+/* 5. Button Setup */
+#next-frame-btn {
+    background: transparent;
+    border: 1px solid rgba(176, 133, 255, 0.4);
+    color: #00f0ff;
+    padding: 14px 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem; letter-spacing: 4px; text-transform: uppercase;
+    border-radius: 30px; margin-top: 45px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.05);
+    transition: all 0.4s ease-in-out;
+}
+#next-frame-btn:hover {
+    background: #00f0ff; color: #010103;
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+}
+.arrow { display: inline-block; transition: transform 0.3s ease; }
+#next-frame-btn:hover .arrow { transform: translateX(6px); }
+
+/* Mobile Adaptations */
+@media (max-width: 850px) {
+    .wish-line { font-size: 2.2rem; letter-spacing: 6px; }
+    .name-highlight { font-size: 2.4rem; letter-spacing: 8px; }
+    .chit { width: 43%; height: 125px; padding: 12px; }
+    .chit-text { font-size: 0.8rem; line-height: 1.4; }
+    .chit-top-left { top: 10%; left: 4%; }
+    .chit-top-right { top: 10%; right: 4%; }
+    .chit-bottom-left { bottom: 10%; left: 4%; }
+    .chit-bottom-right { bottom: 10%; right: 4%; }
+    #next-frame-btn { margin-top: 35px; padding: 12px 24px; }
+    /* Mobile Confetti Size tweak */
+    .confetti { width: 10px; height: 10px; }
+}

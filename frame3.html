@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Starry Sky | Frame 3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="frame3.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop></audio>
+
+    <div class="space-canvas">
+        <!-- 8 Permanent Slow-Blinking Stars -->
+        <div class="bg-star" style="top: 10%; left: 15%;"></div>
+        <div class="bg-star" style="top: 15%; left: 85%;"></div>
+        <div class="bg-star" style="top: 45%; left: 8%;"></div>
+        <div class="bg-star" style="top: 38%; left: 92%;"></div>
+        <div class="bg-star" style="top: 72%; left: 12%;"></div>
+        <div class="bg-star" style="top: 88%; left: 50%;"></div>
+        <div class="bg-star" style="top: 80%; left: 88%;"></div>
+        <div class="bg-star" style="top: 90%; left: 15%;"></div>
+
+        <div id="confetti-container"></div>
+
+        <!-- Central Container -->
+        <div class="center-container">
+            <div id="main-wish" class="hidden-element">
+                <span class="wish-line">HAPPY</span>
+                <span class="wish-line">BIRTHDAY</span>
+                <span class="wish-line name-highlight">XYZ</span>
+            </div>
+
+            <!-- Pop-up button when all cards are clicked -->
+            <button id="next-frame-btn" class="hidden-element" onclick="navigateToFrame4()">
+                There's more <span class="arrow">→</span>
+            </button>
+        </div>
+
+        <!-- The 4 Text Chits / Boxes -->
+        <!-- Your custom text goes inside the span tags here -->
+        <div class="chit chit-top-left">
+            <span class="chit-text">"The real McCoy." Since 2025, you've been the most genuine part of my world.</span>
+        </div>
+        <div class="chit chit-top-right">
+            <span class="chit-text">As the crow flies, you're always the shortest path to a good mood.</span>
+        </div>
+        <div class="chit chit-bottom-left">
+            <span class="chit-text">Some things just get better with time. I’ve loved watching the chapters change with you.</span>
+        </div>
+        <div class="chit chit-bottom-right">
+            <span class="chit-text">A whole year later, and you're still the vibe captain of this digital space.</span>
+        </div>
+    </div>
+
+    <script src="frame3.js"></script>
+</body>
+</html>

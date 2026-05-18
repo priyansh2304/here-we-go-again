@@ -1,0 +1,67 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1b1b3a 0%, #0a0a1a 100%);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.main-container {
+    width: 85%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.message-text {
+    /* clamp(min, preferred, max) - perfectly responsive */
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    line-height: 1.6;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    text-shadow: 0px 0px 8px rgba(255, 255, 255, 0.3);
+    min-height: 150px; /* Prevents layout jump */
+    margin-bottom: 30px;
+}
+
+/* Highlight style for the "Madam ji" or special parts */
+.highlight {
+    color: #ffd700;
+    font-family: 'Caveat', cursive;
+    font-size: 1.2em;
+}
+
+.fade-in-btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    background: transparent;
+    color: #ffd700;
+    border: 1px solid #ffd700;
+    border-radius: 50px;
+    cursor: pointer;
+    opacity: 0; /* Hidden initially */
+    transition: all 0.8s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.fade-in-btn.show {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.fade-in-btn:hover {
+    background: #ffd700;
+    color: #0a0a1a;
+}
+/* Add to the bottom of prologue.css */
+.fade-out-page {
+    opacity: 0 !important;
+    filter: blur(15px);
+    transform: scale(1.1); /* Subtle zoom out effect */
+    transition: all 1.2s ease-in-out;
+}
